@@ -1,0 +1,109 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "deny": [
+      "Bash",
+      "PowerShell",
+      "Monitor",
+      "WebFetch",
+      "WebSearch",
+      "Agent",
+      "NotebookEdit",
+      "Workflow",
+      "CronCreate",
+      "CronDelete",
+      "EnterWorktree",
+      "ExitWorktree",
+      "SendMessage",
+      "ScheduleWakeup",
+      "mcp__*",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.env)",
+      "Read(**/*.env.*)",
+      "Read(**/*.keystore)",
+      "Read(**/*.jks)",
+      "Read(**/*.p12)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)",
+      "Read(**/*.pk8)",
+      "Read(**/id_rsa*)",
+      "Read(**/secrets/**)",
+      "Read(**/credentials*)",
+      "Read(**/google-services.json)",
+      "Read(**/local.properties)",
+      "Read(**/.ai-policy/**)",
+      "Read(**/*.zip)",
+      "Read(**/*.tar)",
+      "Read(**/*.gz)",
+      "Read(**/*.7z)",
+      "Read(**/*.rar)",
+      "Read(**/*.apk)",
+      "Read(**/*.ipa)",
+      "Read(**/*.img)",
+      "Read(**/*.jar)",
+      "Read(**/*.so)",
+      "Read(//etc/**)",
+      "Read(//usr/**)",
+      "Read(//bin/**)",
+      "Read(//sbin/**)",
+      "Read(//var/**)",
+      "Read(//boot/**)",
+      "Read(//sys/**)",
+      "Read(//proc/**)",
+      "Read(//dev/**)",
+      "Read(~/.ssh/**)",
+      "Edit(//etc/**)",
+      "Edit(//usr/**)",
+      "Edit(//bin/**)",
+      "Edit(//sbin/**)",
+      "Edit(//var/**)",
+      "Edit(//boot/**)",
+      "Edit(//sys/**)",
+      "Edit(//proc/**)",
+      "Edit(//dev/**)",
+      "Edit(~/.ssh/**)"
+    ],
+    "ask": [
+      "Write",
+      "Edit",
+      "Grep",
+      "Read(**/*.properties)",
+      "Read(**/*.xml)",
+      "Read(**/config.json)",
+      "Read(**/*.crt)",
+      "Read(**/node_modules/**)",
+      "Read(**/build/**)",
+      "Read(**/dist/**)",
+      "Read(**/*.lock)",
+      "Read(**/package-lock.json)",
+      "Read(**/pnpm-lock.yaml)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/docs_only.py\" || exit 2"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/read_guard.py\" || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
